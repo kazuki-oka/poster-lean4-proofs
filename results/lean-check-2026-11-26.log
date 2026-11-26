@@ -1,0 +1,43 @@
+# ポスターの主張の Lean 4 による検証ログ
+日時:             2026-11-26 23:31:27 +0900
+検証したコミット: 13fc4cb0106babd9b336e37fc97d303985da6d35
+OS:               MINGW64_NT-10.0-26200 3.6.7-fb42d713.x86_64 x86_64
+Lean:             Lean (version 4.36.0-rc2, x86_64-w64-windows-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+lean-toolchain:   leanprover/lean4:v4.36.0-rc2
+Mathlib:          9d581dfff2e41de989072ea63abf3daf69311520
+ビルド:           最初から（.lake/build を削除してから型検査）
+
+== 1. sorry / admit / native_decide / axiom が書かれていないこと
+OK
+== 2. 型検査（lake build）
+Build completed successfully (2204 jobs).
+== 3. 主な定理が使う公理（標準の propext, Classical.choice, Quot.sound だけのはず）
+'Poster.central_M_exec' depends on axioms: [propext, Quot.sound]
+'Poster.central_N_exec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.mb_EAM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.mb_EAN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.mbW_bstQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.bst_Pge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.bst_Eh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.bst_EAM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.mbW_unifQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.unif_sum_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.unif_EAM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.beta_EAM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.mbW_beta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.mbW_beta_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.table3_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.table3_h' does not depend on any axioms
+'Poster.table3_AM' does not depend on any axioms
+'Poster.table3_AN' does not depend on any axioms
+'Poster.table3_bst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.table3_unif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.unif_EAM_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.bst_EAM_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.n3_balanced_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.n3_other_orders' does not depend on any axioms
+'Poster.perm_law_small' does not depend on any axioms
+'Poster.sum_catalan_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poster.sum_catalan_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+== すべて OK
+所要時間:         46 秒
