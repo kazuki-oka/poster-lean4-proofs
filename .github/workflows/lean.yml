@@ -21,7 +21,7 @@ jobs:
       - name: check.sh
         working-directory: lean
         shell: bash
-        run: ./check.sh | tee check-ci.log
+        run: bash check.sh | tee check-ci.log
 
       - uses: actions/upload-artifact@v4
         with:
