@@ -1,0 +1,29 @@
+# GitHub のサーバーでポスターの Lean 証明を検証する
+name: Lean proofs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # elan・Lean のインストール，ビルド済み Mathlib の取得，lake build
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+
+      # sorry 等がないこと・型検査・公理の確認
+      - name: check.sh
+        working-directory: lean
+        shell: bash
+        run: ./check.sh | tee check-ci.log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-check-log
+          path: lean/check-ci.log
