@@ -7,3 +7,13 @@
 
 ## lean/
 ポスターの主張の Lean 4 による証明。`lean/check.sh`（または `lean\check.ps1`）で確かめられる。詳細は `lean/README.md`。
+
+## 検証の結果
+- 手元（Windows）：`results/lean-check-2026-11-26.log`（すべて OK）
+- GitHub Actions（Linux）：push のたびに自動で検証している（Actions タブの ✔）
+
+## 確かめ方
+1. `git clone https://github.com/kazuki-oka/poster-lean4-proofs.git` で取得する
+2. [elan](https://github.com/leanprover/elan) をインストールする
+3. `cd poster-lean4-proofs/lean` で移動し、`lake exe cache get` でビルド済みの Mathlib を取得する
+4. `./check.sh`（PowerShell なら `.\check.ps1`）を実行し、「すべて OK」と出れば成功
