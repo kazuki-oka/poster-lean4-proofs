@@ -50,6 +50,9 @@
 | BST の箇条書き | n = 3 では両側に子を持つ木だけが挿入順 102, 120 の 2 通りから生じる | `n3_balanced_orders`, `n3_other_orders` | Checks.lean |
 | 検証の方法 | n ≤ 10 の全 23,713 本、1 ≤ n ≤ 15 の全 13,402,696 本（本数） | `sum_catalan_10`, `sum_catalan_15` | Checks.lean |
 | 発展 | 恒等式 `A_N = 2n+1−h+L` が 1 ≤ n ≤ 15 の全木で成り立つ | `central_N_exec`（すべての n について証明） | Exec.lean |
+| 発展 | 一様：`C_n E_n[L] = n C_{n−1}` | `unif_sum_L`, `unif_EL` | Leaves.lean |
+| 発展 | 一様：`E_n[A_N] = 2n + 2 − C_{n+1}/C_n + n C_{n−1}/C_n`（中心極限定理の中心化に使う平均） | `unif_EAN` | Leaves.lean |
+| 発展 | 同じ値の有理式 `2n + 2 − 2(2n+1)/(n+2) + n(n+1)/(2(2n−1))`（主要項 `9n/4`） | `unif_EAN_rat` | Leaves.lean |
 | （参考） | 節点数 n の木の個数は `C_n` | `length_trees`, `mem_trees` | Tree.lean |
 | （参考） | n = 3 の算法 N の比較回数 7 6 8 6 5 | `table3_AN` | Checks.lean |
 
@@ -59,7 +62,6 @@
 |---|---|---|
 | 発展 | 一様モデルでの算法 N の中心極限定理 `4(A_N − E_n[A_N])/√n → N(0, 1)` | **未証明**。測度論的な極限定理で、今回の範囲外 |
 | 順列の挿入との接続 | `bst_perm_law`：重みによる期待値は n! 通りの挿入順の平均に等しい（任意の n） | **一般の n は未証明**。n ≤ 4 の全数検査（`perm_law_small`）だけ |
-| 分裂則で引数化した層 | 一様の `C_n E_n[L] = n C_{n−1}` | **未証明**（そのため一様モデルの `E[A_N]` の閉じた形も未証明。`mb_EAN` までは証明済み） |
 | 分裂則で引数化した層 | 符号語経由の値との一致（`EAM_two_routes`） | 対象外。符号語を使わずに証明したため |
 | 漸化式で定義する場合 | `Q(n, m) = P(h_n ≥ m)` の漸化式 | 定義にはしていない。`bst_Pge` の証明の中で、重みから導いている |
 | — | 算法 M・N が実際に木 t を再構成すること（正しさ） | 対象外。比較回数だけを扱った |
@@ -76,6 +78,7 @@
 | `PosterProofs/Tree.lean` | 二分木 `T`、`size`・`h`・`leaves`・`ip`、木の列挙 `trees`、木の上の和 `tsum` と根での分解 |
 | `PosterProofs/Exec.lean` | 実行の層：算法 M・N のスタック機械と木ごとの恒等式 |
 | `PosterProofs/Prob.lean` | 確率の層：分裂則 `mbW`、BST・一様・β 分裂 |
+| `PosterProofs/Leaves.lean` | 発展：一様モデルの葉の数 `E_n[L]` と算法 N の期待値 `E_n[A_N]` |
 | `PosterProofs/Checks.lean` | n = 3 の表などの具体的な数値 |
 | `Axioms.lean` | 主な定理が使う公理の表示 |
 | `check.sh` / `check.ps1` | 確認スクリプト |
