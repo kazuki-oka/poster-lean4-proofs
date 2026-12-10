@@ -38,3 +38,8 @@ open Poster
 #print axioms perm_law_small
 #print axioms sum_catalan_10
 #print axioms sum_catalan_15
+-- 発展：一様モデルでの葉の数と算法 N の期待値
+#print axioms unif_sum_L
+#print axioms unif_EL
+#print axioms unif_EAN
+#print axioms unif_EAN_rat
